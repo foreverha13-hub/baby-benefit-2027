@@ -239,6 +239,9 @@ button, a, input, select, summary, label { -webkit-tap-highlight-color: transpar
 .plain-list li { margin: .3rem 0; }
 .plain-list a { font-weight: 700; }
 .plain-list .soon { list-style: "🛠 "; color: var(--ink-2); }
+.plain-list .kit-card { list-style: "👶 "; }
+.kit-card .kit-price { display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 999px; background: var(--sage-soft); color: var(--sage-dark); font-size: .74rem; font-weight: 800; }
+.kit-card .kit-desc { display: block; margin-top: .15rem; font-size: .76rem; color: var(--ink-2); }
 
 .faq details { border-top: 1px solid var(--line); padding: .55rem 0; }
 .faq details:first-child { border-top: 0; }

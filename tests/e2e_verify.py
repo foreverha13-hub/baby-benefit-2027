@@ -49,7 +49,7 @@ APPS = [
     "https://foreverha13-hub.github.io/seasonal-table/",
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
 ]
-LATPEED = ["https://www.latpeed.com/products/BzIF7", "https://www.latpeed.com/products/7Svqd"]
+LATPEED = ["https://www.latpeed.com/products/BzIF7", "https://www.latpeed.com/products/7Svqd", "https://www.latpeed.com/products/Ig5kh"]
 OFFICIAL = [
     "https://www.bokjiro.go.kr/",
     "https://www.gov.kr/",
@@ -342,7 +342,6 @@ def main():
               all(k in guide_text for k in ["아이맞이지원금", "아동기본수당", "가정보육 가산금", "우리아이자립펀드", "혼인지원금"]), "")
         faq_n = page.locator(".faq details").count()
         check("모바일: FAQ 6종 이상 (실제 %s종)" % faq_n, faq_n >= 6, faq_n)
-        check("모바일: 7호 키트 '출시 예정' 슬롯 표시", "출시 예정" in guide_text and "판매 링크는 준비 중" in guide_text, "")
         check("모바일: 애드센스 자리 주석 처리(HTML 주석)", "ADSENSE SLOT" in open(os.path.join(BASE, "index.html"), encoding="utf-8").read(), "")
 
         # 크로스링크
@@ -352,6 +351,7 @@ def main():
             check("모바일: 크로스링크 %s" % u, u in ext_links, "")
         for u in LATPEED:
             check("모바일: 래피드 링크 %s" % u, u in ext_links, "")
+        check("모바일: 7호 키트 판매 카드 표시(19,000원·Ig5kh)", "2027 출산 지원금 실전 가이드 엑셀 키트" in guide_text and "19,000원" in guide_text and "https://www.latpeed.com/products/Ig5kh" in all_links, "")
         for u in COUPANG:
             check("모바일: 쿠팡 링크 %s 포함" % u, u in ext_links, "")
         bad = [h for h in ext_links if h not in ALLOWED and not h.startswith("#")]

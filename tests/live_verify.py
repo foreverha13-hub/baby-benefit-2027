@@ -31,6 +31,11 @@ COUPANG = [
     "https://link.coupang.com/a/jNk9L0ePRY",
     "https://link.coupang.com/a/jNlbQF3OFM",
 ]
+LATPEED = [
+    "https://www.latpeed.com/products/BzIF7",
+    "https://www.latpeed.com/products/7Svqd",
+    "https://www.latpeed.com/products/Ig5kh",
+]
 APPS = [
     "https://foreverha13-hub.github.io/salary-tax-calc/",
     "https://foreverha13-hub.github.io/business-plan-psst/",
@@ -153,7 +158,8 @@ def main():
         all_links = page.evaluate("() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))")
         check("라이브 모바일: 무료 웹앱 크로스링크 4종", all(u in all_links for u in APPS), "")
         check("라이브 모바일: FAQ 10종", page.locator(".faq details").count() == 10, page.locator(".faq details").count())
-        check("라이브 모바일: '출시 예정' 키트 슬롯", "출시 예정" in txt(page, "#panel-guide"), "")
+        check("라이브 모바일: 7호 키트 판매 카드(19,000원·Ig5kh)", "2027 출산 지원금 실전 가이드 엑셀 키트" in txt(page, "#panel-guide") and "19,000원" in txt(page, "#panel-guide") and "https://www.latpeed.com/products/Ig5kh" in all_links, "")
+        check("라이브 모바일: 래피드 링크 3종", all(u in all_links for u in LATPEED), [u for u in LATPEED if u not in all_links])
 
         page.click("#tabbtn-calc"); page.wait_for_timeout(200)
         scroll_to(page, "#res-year-total")
