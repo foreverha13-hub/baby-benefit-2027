@@ -51,7 +51,7 @@ a:focus-visible { outline: 3px solid #2F6FB0; outline-offset: 2px; }
 
 /* ---------- 헤더 ---------- */
 .g-head { background: var(--paper); border-bottom: 1px solid var(--line); }
-.g-head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .7rem 0; }
+.g-head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .7rem 1rem; }
 .g-brand { font-weight: 800; color: var(--sage-dark); text-decoration: none; font-size: .98rem; }
 .g-nav { display: flex; flex-wrap: wrap; gap: .35rem .7rem; font-size: .82rem; margin-left: auto; }
 .g-nav a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; padding: .15rem 0; }
