@@ -139,3 +139,9 @@ a:focus-visible { outline: 3px solid #2F6FB0; outline-offset: 2px; }
 .g-foot .g-wrap { max-width: 860px; }
 
 .g-back { display: inline-block; margin: .2rem 0 1rem; font-size: .86rem; font-weight: 700; text-decoration: none; }
+
+/* 모바일 헤더: 내비게이션을 다음 줄 전체 폭으로 */
+@media (max-width: 599px) {
+  .g-head-inner { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .g-nav { margin-left: 0; width: 100%; }
+}
