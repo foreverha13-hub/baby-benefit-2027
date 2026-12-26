@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#5E8B6E">
+<title>2027 출산·육아 지원금 계산기 — 아이맞이지원금·아동기본수당·월별 달력·체크리스트</title>
+<meta name="description" content="2027년 출생아 아이맞이지원금(첫째 1,000만~우대 2,000만)·아동기본수당(월 20만/30만)·가정보육 가산금을 2027년 실제 수령액, 0~12세 누적, 월별 입금 달력, 준비 체크리스트로 무료 계산. 2026년생·기존 아동은 현행 제도. 설치·회원가입 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 출산·육아 지원금 계산기 — 아이맞이지원금·아동기본수당·월별 달력">
+<meta property="og:description" content="출생 연월·순위·지역·양육 형태만 고르면 2027년 수령액과 0~12세 누적, 월별 입금 달력까지. 2026-12-26 기준 공개 자료로 무료 계산.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235E8B6E'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle'%3E%F0%9F%91%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="site-head">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main">👶 2027 출산·육아 지원금</a>
+      <button id="btn-top-share" class="ghost-btn" type="button">📋 결과 복사</button>
+    </div>
+  </header>
+  <nav class="tabbar wrap" role="tablist" aria-label="메뉴">
+    <button class="tab-btn active" id="tabbtn-calc" role="tab" type="button" aria-selected="true" aria-controls="panel-calc" data-tab="calc">
+      <span class="tab-ico" aria-hidden="true">🧮</span><span class="tab-txt">지원금<br>계산기</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-calendar" role="tab" type="button" aria-selected="false" aria-controls="panel-calendar" data-tab="calendar" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">📅</span><span class="tab-txt">월별<br>입금 달력</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-checklist" role="tab" type="button" aria-selected="false" aria-controls="panel-checklist" data-tab="checklist" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">✅</span><span class="tab-txt">준비<br>체크리스트</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-guide" role="tab" type="button" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">📋</span><span class="tab-txt">준비물 ·<br>제도 요약</span>
+    </button>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ================================================================ 1. 계산기 -->
+  <section id="panel-calc" class="panel wrap" role="tabpanel" aria-labelledby="tabbtn-calc">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">무료 도구 · 설치 없음 · <b>입력값은 내 브라우저에만 저장</b></p>
+      <h1 id="hero-title">👶 2027 출산·육아 지원금 계산기</h1>
+      <p class="hero-sub">2027년 1월 1일 이후 출생아는 <b>아이맞이지원금</b>·<b>아동기본수당</b>·<b>가정보육 가산금</b>으로 바뀝니다.<br class="only-desktop"> 출생 연월·순위·지역·양육 형태만 고르면 2027년 수령액과 0~12세 누적이 바로 나와요.</p>
+      <ul class="hero-chips" aria-label="핵심 안내">
+        <li>기준일 <b>2026.12.26</b></li>
+        <li>비용 <b>0원</b> · 외부 요청 없음</li>
+        <li><b>정부 기관 아님</b> · 신청 대행 안 함</li>
+      </ul>
+      <div class="notice" role="note">
+        <b>📌 꼭 읽어 주세요</b>
+        <p>이 앱은 정부 기관이 아니며 신청을 대신하지 않습니다. 2026-12-26 기준 공개 자료로 계산한 <b>참고값</b>이며, 소득·재산·지자체 조례·법안 통과 결과에 따라 실제 금액과 자격이 달라질 수 있습니다. 2027년 개편 급여(아이맞이지원금·아동기본수당)는 <b>예산은 확정됐지만 근거 법안이 국회 본회의·공포 전</b>입니다.</p>
+      </div>
+    </section>
+
+    <form id="calc-form" class="card form-card" aria-label="조건 입력" onsubmit="return false;">
+      <fieldset class="fgroup">
+        <legend>1. 아이 출생 시기</legend>
+        <div class="seg seg-4" role="radiogroup" aria-label="출생 시기">
+          <label><input type="radio" name="timing" value="y2027" checked><span>2027년생<small>1월~12월</small></span></label>
+          <label><input type="radio" name="timing" value="expecting"><span>예비 임신<small>2027년 출산 예정</small></span></label>
+          <label><input type="radio" name="timing" value="y2026"><span>2026년생<small>현행 제도</small></span></label>
+          <label><input type="radio" name="timing" value="older"><span>기존 아동<small>2017~2025년생</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="fgrid">
+        <div class="fgroup" id="field-birth-year" hidden>
+          <label for="birth-year">출생 연도</label>
+          <select id="birth-year" aria-label="출생 연도">
+            <option value="2010">2010년</option>
+            <option value="2011">2011년</option>
+            <option value="2012">2012년</option>
+            <option value="2013">2013년</option>
+            <option value="2014">2014년</option>
+            <option value="2015">2015년</option>
+            <option value="2016">2016년</option>
+            <option value="2017">2017년</option>
+            <option value="2018">2018년</option>
+            <option value="2019">2019년</option>
+            <option value="2020">2020년</option>
+            <option value="2021">2021년</option>
+            <option value="2022">2022년</option>
+            <option value="2023">2023년</option>
+            <option value="2024">2024년</option>
+            <option value="2025">2025년</option>
+            <option value="2026" hidden>2026년</option>
+          </select>
+        </div>
+
+        <div class="fgroup" id="field-birth-month">
+          <label for="birth-month" id="label-birth">출생 연월 (2027년)</label>
+          <select id="birth-month" aria-label="출생 월">
+            <option value="1">1월</option>
+            <option value="2">2월</option>
+            <option value="3">3월</option>
+            <option value="4">4월</option>
+            <option value="5">5월</option>
+            <option value="6">6월</option>
+            <option value="7">7월</option>
+            <option value="8">8월</option>
+            <option value="9">9월</option>
+            <option value="10">10월</option>
+            <option value="11">11월</option>
+            <option value="12">12월</option>
+          </select>
+        </div>
+
+        <div class="fgroup">
+          <span class="flabel" id="lbl-rank">자녀 순위</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-rank">
+            <label><input type="radio" name="rank" value="1" checked><span>첫째</span></label>
+            <label><input type="radio" name="rank" value="2"><span>둘째</span></label>
+            <label><input type="radio" name="rank" value="3"><span>셋째 이상</span></label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <span class="flabel" id="lbl-region">거주 지역</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-region">
+            <label><input type="radio" name="region" value="basic" checked><span>일반지역</span></label>
+            <label><input type="radio" name="region" value="preferred"><span>우대지역<small>인구감소지역 등</small></span></label>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <span class="flabel" id="lbl-care">양육 형태</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-care">
+            <label><input type="radio" name="care" value="home" checked><span>가정양육</span></label>
+            <label><input type="radio" name="care" value="daycare"><span>어린이집 이용</span></label>
+          </div>
+          <p class="hint" id="hint-care">어린이집 이용 시 가정보육 가산금(월 30만 원)은 받지 않아요.</p>
+        </div>
+      </div>
+
+      <details class="extra">
+        <summary>➕ 별도·미확정 항목 입력 (혼인신고·가구 소득)</summary>
+        <div class="extra-body">
+          <label class="check-row"><input type="checkbox" id="married-2027"> <span>2027년에 혼인신고 예정 — 혼인지원금 100만 원(미확정·합계 제외) 확인</span></label>
+          <div class="fgroup" style="margin-top:10px">
+            <label for="income">가구 소득 구간 (우리아이자립펀드 정부지원 확인용)</label>
+            <select id="income">
+              <option value="unknown">모름 / 선택 안 함</option>
+              <option value="le50">중위소득 50% 이하</option>
+              <option value="le100">중위소득 50% 초과 ~ 100% 이하</option>
+              <option value="le150">중위소득 100% 초과 ~ 150% 이하</option>
+              <option value="gt150">중위소득 150% 초과</option>
+            </select>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <!-- 결과 -->
+    <section class="result" aria-live="polite" aria-atomic="false" id="result-area">
+      <div class="card total-card">
+        <p class="total-kicker" id="res-headline">2027년 1월 출생 · 첫째 · 일반지역 · 가정양육</p>
+        <p class="total-label">2027년 한 해 받을 수 있는 금액 (예상)</p>
+        <p class="total-num" id="res-year-total">0원</p>
+        <p class="total-sub" id="res-year-sub"></p>
+        <div class="total-actions">
+          <button id="btn-share" class="primary-btn" type="button">📋 결과 텍스트 복사 (카카오톡 공유용)</button>
+        </div>
+        <p class="fine">2027년 개편 급여는 <b>예산 확정 · 법안 통과 전</b>이라 실제 지급액·지급일은 시행령과 공고에 따라 달라질 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">🧾 2027년 한 해 상세</h2>
+        <ul class="lines" id="res-year-lines"></ul>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title" id="res-lifetime-title">0~12세 누적 예상 (확정 · 예산확정 항목만)</h2>
+        <p class="big-sub" id="res-lifetime-total">0원</p>
+        <ul class="lines" id="res-lifetime-lines"></ul>
+        <p class="fine">가정양육수당(24~86개월) 등 개편안에 담기지 않은 현행 제도는 넣지 않았습니다.</p>
+      </div>
+
+      <div class="card uncertain-card" id="res-uncertain">
+        <h2 class="sec-title">⚠️ 합계에서 뺀 미확정·예정 항목</h2>
+        <p class="fine">아래 항목은 발표된 조건이 아직 확정되지 않았거나 법안 심사 중이라 위 합계에 넣지 않았어요.</p>
+        <ul class="lines" id="res-uncertain-lines"></ul>
+      </div>
+
+      <div class="card" id="res-compare">
+        <h2 class="sec-title" id="res-compare-title">2026년생 vs 2027년생</h2>
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">2026년생<br><small>현행 · 확정</small></th><th scope="col">2027년생<br><small>예산 확정·법안 전</small></th><th scope="col">차이</th></tr>
+            </thead>
+            <tbody id="res-compare-body"></tbody>
+          </table>
+        </div>
+        <p class="fine">2026년생은 첫만남이용권 + 부모급여 + 아동수당(월 10만 원) 기준, 2027년생은 아이맞이지원금 + 아동기본수당(월 20만 원) + 가정보육 가산금 기준입니다. 두 계산 모두 현행 가정양육수당(만 24~86개월, 월 10만 원)은 제외했습니다 — 개편안에 없고 2027년 이후 존치 여부가 발표되지 않았어요.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================================================================ 2. 달력 -->
+  <section id="panel-calendar" class="panel wrap" role="tabpanel" aria-labelledby="tabbtn-calendar" hidden>
+    <section class="hero compact">
+      <h1>📅 월별 입금 달력 (2027년 1월~12월)</h1>
+      <p class="hero-sub" id="cal-summary"></p>
+      <div class="notice soft" role="note">
+        <p>새 제도(아동기본수당·아이맞이지원금)의 <b>정확한 입금일은 아직 발표되지 않았어요.</b> 아동기본수당은 현행 아동수당과 같은 <b>매월 25일</b>(주말·공휴일이면 전날), 아이맞이지원금은 <b>출생월부터 3개월 간격 4회</b>로 예상해 표시했습니다. 실제 일정은 시행령·공고를 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">⏱️ 놓치면 안 되는 일정</h2>
+      <ul class="timeline" id="cal-timeline"></ul>
+    </section>
+
+    <section>
+      <h2 class="sec-title pad">🗓️ 2027년 월별 입금 예상</h2>
+      <ol class="cal-list" id="cal-months"></ol>
+    </section>
+
+    <p class="fine center">금액은 조건 입력(계산기 탭)에 따라 바로 바뀝니다. 이사 계획이 있으면 <b>매월 15일</b>(아동기본수당)·<b>분기 지급월 15일</b>(아이맞이지원금) 주소 기준을 기억하세요.</p>
+  </section>
+
+  <!-- ================================================================ 3. 체크리스트 -->
+  <section id="panel-checklist" class="panel wrap" role="tabpanel" aria-labelledby="tabbtn-checklist" hidden>
+    <section class="hero compact">
+      <h1>✅ 신청·출산 준비 체크리스트</h1>
+      <p class="hero-sub">임신 중 → 출산 직후 → 60일 이내 → 2027년 7월 정산 → 하반기 펀드 순서. 체크한 내용은 이 브라우저에 저장돼요.</p>
+    </section>
+
+    <section class="card progress-card">
+      <div class="progress-top">
+        <b id="cl-progress-text">0 / 0 완료 (0%)</b>
+        <button id="cl-reset" class="ghost-btn" type="button">↺ 초기화</button>
+      </div>
+      <div class="progress" id="cl-progress-bar" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0"><div class="progress-fill" id="cl-fill"></div></div>
+    </section>
+
+    <div id="cl-groups"></div>
+
+    <section class="card">
+      <h2 class="sec-title">🔗 공식 신청처 바로가기</h2>
+      <div class="link-grid">
+        <a class="link-card" href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener"><b>복지로</b><span>온라인 복지급여 신청</span></a>
+        <a class="link-card" href="https://www.gov.kr/" target="_blank" rel="noopener"><b>정부24</b><span>혜택알리미 · 출생신고</span></a>
+        <a class="link-card" href="https://www.childcare.go.kr/" target="_blank" rel="noopener"><b>아이사랑</b><span>임신·육아 종합포털</span></a>
+        <a class="link-card" href="https://www.mohw.go.kr/" target="_blank" rel="noopener"><b>보건복지부</b><span>보도자료·정책 안내</span></a>
+        <a class="link-card" href="https://www.betterfuture.go.kr/" target="_blank" rel="noopener"><b>인구전략위원회</b><span>2027 인구정책 22선</span></a>
+        <a class="link-card" href="https://www.law.go.kr/" target="_blank" rel="noopener"><b>국가법령정보센터</b><span>아동수당법 원문</span></a>
+      </div>
+      <p class="fine">기관 홈페이지 첫 화면으로 연결됩니다. 행정복지센터(주민센터) 방문도 가능해요.</p>
+    </section>
+  </section>
+
+  <!-- ================================================================ 4. 준비물·제도 요약 -->
+  <section id="panel-guide" class="panel wrap" role="tabpanel" aria-labelledby="tabbtn-guide" hidden>
+
+    <div class="disclosure" id="coupang-disclosure" role="note">
+      <b>📢 광고 · 대가성 안내</b>
+      <p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <section class="card">
+      <h2 class="sec-title">🛒 출산·육아 준비물 4종</h2>
+      <p class="fine">쿠팡 파트너스 제휴 링크예요. 2026-12-26 확인 시점의 판매가이며, 링크로 이동한 뒤 24시간 안에 다른 상품을 사도 수수료가 발생합니다.</p>
+      <div class="cp-grid">
+        <a class="cp-card" href="https://link.coupang.com/a/jNjIpRKLWC" target="_blank" rel="noopener sponsored" data-cp="wipes">
+          <span class="cp-tag">① 아기 물티슈</span>
+          <b>코멧 워터 99.7% 아기물티슈 저자극 마일드 캡형, 10팩, 100매</b>
+          <span class="cp-price">10,180원</span>
+          <span class="cp-cta">쿠팡에서 보기 →</span>
+        </a>
+        <a class="cp-card" href="https://link.coupang.com/a/jNk3AB7Grk" target="_blank" rel="noopener sponsored" data-cp="diapers">
+          <span class="cp-tag">② 기저귀</span>
+          <b>기저귀 인기 상품 모아보기 (쿠팡 검색)</b>
+          <span class="cp-price">가격은 쿠팡에서 확인</span>
+          <span class="cp-cta">쿠팡에서 보기 →</span>
+        </a>
+        <a class="cp-card" href="https://link.coupang.com/a/jNk6S28NGK" target="_blank" rel="noopener sponsored" data-cp="sterilizer">
+          <span class="cp-tag">③ 젖병·소독</span>
+          <b>젖병 소독기 인기 상품 모아보기 (쿠팡 검색)</b>
+          <span class="cp-price">가격은 쿠팡에서 확인</span>
+          <span class="cp-cta">쿠팡에서 보기 →</span>
+        </a>
+        <a class="cp-card" href="https://link.coupang.com/a/jNk9L0ePRY" target="_blank" rel="noopener sponsored" data-cp="thermometer">
+          <span class="cp-tag">④ 체온계</span>
+          <b>아기 체온계 인기 상품 모아보기 (쿠팡 검색)</b>
+          <span class="cp-price">가격은 쿠팡에서 확인</span>
+          <span class="cp-cta">쿠팡에서 보기 →</span>
+        </a>
+      </div>
+      <p class="cp-more">➕ <a href="https://link.coupang.com/a/jNlbQF3OFM" target="_blank" rel="noopener sponsored">아기띠·힙시트 인기 상품 모아보기 (쿠팡 검색)</a></p>
+      <p class="fine">가격·품절 여부는 바뀔 수 있으니 쿠팡 상품 페이지에서 확인하세요. 브랜드 기저귀·소독기 등 일부 상품은 판매자 요청으로 개별 링크 생성이 제한돼, 해당 카테고리는 쿠팡 검색 결과로 연결합니다.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">🏷️ 제도별 확정 상태 한눈에 (2026-12-26 기준)</h2>
+      <div class="table-wrap">
+        <table class="status-table">
+          <thead><tr><th scope="col">제도</th><th scope="col">대상·금액</th><th scope="col">상태</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">아이맞이지원금</th><td>2027.1.1 이후 출생아 · 첫째 1,000만 / 둘째 1,200만 / 셋째 이상 1,500만 (우대지역 +500만) · 분기 4회 현금</td><td><span class="badge b-budget">예산 확정 · 법안 통과 전</span></td></tr>
+            <tr><th scope="row">아동기본수당</th><td>2027.1.1 이후 출생아 · 13세 미만 월 20만(우대 30만) = 현금 10만 + 지역사랑상품권 등 10만</td><td><span class="badge b-budget">예산 확정 · 법안 통과 전</span></td></tr>
+            <tr><th scope="row">가정보육 가산금</th><td>0~1세 · 어린이집 미이용 가정양육 · 월 30만 원 추가(현금)</td><td><span class="badge b-budget">예산 확정 · 법안 통과 전</span></td></tr>
+            <tr><th scope="row">신청주의 개선 (자동 지급)</th><td>2027.1.21 이후 출생아 · 신청서 없이 출생신고 → 계좌 확인 동의서 → 출생한 달부터 지급</td><td><span class="badge b-confirmed">확정</span></td></tr>
+            <tr><th scope="row">아동수당 연령 확대</th><td>2027년 만 10세 미만 (2028년 11세 → 2029년 12세 → 2030년 13세 미만) · 월 10만 원 · 2017년생 특례</td><td><span class="badge b-confirmed">확정</span></td></tr>
+            <tr><th scope="row">첫만남이용권 · 부모급여 · 아동수당</th><td>2026.12.31 이전 출생아 · 첫만남 200/300만(바우처) · 부모급여 0세 100만 / 1세 50만 · 아동수당 월 10만</td><td><span class="badge b-confirmed">확정</span></td></tr>
+            <tr><th scope="row">우리아이자립펀드</th><td>2027년 하반기 출시 예정 · 만 18세 미만 가입 · 2026.9 이후 출생 &amp; 중위 150% 이하 정부지원 · 이자·배당 비과세</td><td><span class="badge b-planned">예정 · 공고 전</span></td></tr>
+            <tr><th scope="row">혼인지원금</th><td>2027.1.1 이후 혼인신고 부부 1인 50만 / 부부 100만 · 소득·연령 무관 · 2027년 하반기 신청·지급 예정</td><td><span class="badge b-budget">예산 확정 · 법안 통과 전</span></td></tr>
+            <tr><th scope="row">혼인세액공제</th><td>2024~2026년 혼인신고 1인 50만 세액공제 — 2026.12.31 신고분까지 (종료)</td><td><span class="badge b-confirmed">확정</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">배지 뜻 — <span class="badge b-confirmed">확정</span> 공포된 법령·현행 제도 / <span class="badge b-budget">예산 확정 · 법안 통과 전</span> 국회 예산은 의결됐지만 근거 법안이 본회의·공포 전 / <span class="badge b-passed">국회 통과 · 공포 전</span> 본회의는 통과하고 공포 전 / <span class="badge b-planned">예정 · 공고 전</span> 시행 예정이나 세부 기준 미발표.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">❓ 경계 케이스 FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>2027년 1월 1일~20일 출생도 새 제도(아이맞이지원금·아동기본수당) 대상인가요?</summary>
+          <p>대상입니다(2027.1.1 이후 출생아, 예산 의결로 1~6월 출생아까지 소급). 다만 새 급여는 7월부터 지급돼, 1~6월에는 현행 아동수당·부모급여·첫만남이용권을 먼저 받고 7월 이후 차액을 정산받습니다. 또 1월 20일까지 출생아는 <b>종전 규정</b>대로 출생일 포함 60일 안에 직접 신청해야 출생한 달부터 받아요.</p>
+        </details>
+        <details>
+          <summary>2026년 12월생은요?</summary>
+          <p>2026년 12월 31일 이전 출생아는 종전 규정이 그대로 적용됩니다. 첫만남이용권(첫째 200만·둘째 이상 300만 원 바우처), 부모급여(0세 월 100만·1세 월 50만 원), 아동수당(2027년 만 10세 미만 월 10만 원)을 계속 받아요.</p>
+        </details>
+        <details>
+          <summary>1~6월생은 7월에 얼마나 받나요?</summary>
+          <p>기본지역 첫째 가정양육 기준 예시예요(보건복지부 12월 3일 정산 예시 방식). 1월생은 상반기에 첫만남이용권 200만 + 부모급여 600만 = 800만 원을 받고, 상반기 몫 500만(250만×2회)보다 300만 원 더 받았으니 하반기 몫 500만에서 300만을 빼 <b>200만 원</b>을 받아 1년 합계 1,000만 원이 됩니다. 아동기본수당은 7월 지급 때 1~6월 차액(월 20만−아동수당 10만 = 월 10만 × 6개월 = 60만 원)이 추가 됩니다.</p>
+        </details>
+        <details>
+          <summary>어린이집에 보내면 아동기본수당은 못 받나요?</summary>
+          <p>받습니다. 아동기본수당 기본액(일반 월 20만·우대 월 30만 원)은 어린이집 이용 여부와 무관해요. 대신 <b>가정보육 가산금 월 30만 원만</b> 0~1세 가정양육 아동에게만 지급됩니다. 보육료는 별도 바우처입니다(개편 자료에 보육료 조정 내용은 없음).</p>
+        </details>
+        <details>
+          <summary>이사 가면 금액이 바뀌나요?</summary>
+          <p>네. 아동기본수당은 <b>매월 15일</b>, 아이맞이지원금은 <b>분기 지급월 15일</b>의 주민등록 주소로 일반/우대지역이 정해집니다. 예를 들어 7월에 첫째를 낳아 수도권에 살다 12월 우대지역으로 이사하면 7·10월은 250만 원씩, 2028년 1·4월은 375만 원씩 받아 총 1,250만 원이 됩니다.</p>
+        </details>
+        <details>
+          <summary>우대지역은 어디인가요?</summary>
+          <p>행정안전부 지방우대지수와 인구감소지역 등을 기준으로 정하는데, <b>구체적인 지역 명단은 2026-12-26 기준 확정·발표되지 않았습니다.</b> 시행령·고시가 나오면 확인하세요. 이 계산기는 우대지역 여부를 직접 고르게 한 참고값입니다.</p>
+        </details>
+        <details>
+          <summary>가정보육 가산금 1~6월분도 소급되나요?</summary>
+          <p>2026-12-03 개편방안 정산 문장에는 아동수당 차감만 적혀 있어, 1~6월 출생아의 가정보육 가산금 소급 여부는 <b>아직 발표되지 않았습니다.</b> 이 앱은 소급분을 합계에서 빼고 “미확정 항목”으로 따로 보여 줍니다.</p>
+        </details>
+        <details>
+          <summary>우리아이자립펀드는 어떤 제도인가요?</summary>
+          <p>부모와 정부가 아동 명의 펀드에 장기 적립·투자하는 제도로 <b>2027년 하반기 출시 예정</b>입니다. 만 18세 미만 아동은 소득과 무관하게 가입할 수 있고 이자·배당소득은 비과세예요. 정부 재정지원은 2026년 9월 이후 출생·중위소득 150% 이하 가구가 대상으로, 중위 50% 이하 연 120만 원 정액, 50~100% 1:2 매칭(최대 100만), 100~150% 1:1 매칭(최대 100만)입니다. 세부 상품·절차는 공고 전이에요.</p>
+        </details>
+        <details>
+          <summary>혼인지원금은 언제 받나요?</summary>
+          <p>2027년 1월 1일 이후 혼인신고한 부부에게 1인 50만·부부 100만 원을 주는 제도로 2027년 하반기 신청·지급 예정입니다. 2027년 예산(1,633억 원 규모)은 편성됐지만 지급 근거인 <b>건강가정기본법 개정안이 아직 국회 심사 중</b>이에요. 그래서 합계에서 빼고 따로 표시합니다.</p>
+        </details>
+        <details>
+          <summary>“최대 7,400만 원”은 어떻게 나온 숫자인가요?</summary>
+          <p>우대지역 셋째 이상 + 가정양육 0~12세 기준입니다: 아이맞이지원금 2,000만 + 아동기본수당 5,400만(월 30만×156개월 + 가산금 30만×24개월) = 7,400만 원. 일반지역 첫째 가정양육은 4,840만 원, 어린이집 이용 시 4,120만 원이에요.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">🧰 함께 쓰면 좋은 무료 도구</h2>
+      <div class="link-grid">
+        <a class="link-card" href="https://foreverha13-hub.github.io/salary-tax-calc/" target="_blank" rel="noopener"><b>💸 연말정산·2027 실수령액 계산기</b><span>부모급여·육아휴직 중 급여 설계에</span></a>
+        <a class="link-card" href="https://foreverha13-hub.github.io/business-plan-psst/" target="_blank" rel="noopener"><b>📈 2027 PSST 사업계획서 작성기</b><span>맞벌이·프리랜서 사업계획 초안</span></a>
+        <a class="link-card" href="https://foreverha13-hub.github.io/seasonal-table/" target="_blank" rel="noopener"><b>🍽️ 건강·제철 밥상</b><span>7일 제철 식단·자동 장보기</span></a>
+        <a class="link-card" href="https://foreverha13-hub.github.io/pokemon-card-price-Public-/" target="_blank" rel="noopener"><b>🃏 포켓몬 카드 시세 도감</b><span>카드 시세·보유 목록</span></a>
+      </div>
+      <h3 class="sub-title">이런 유료 키트도 있어요</h3>
+      <ul class="plain-list">
+        <li><a href="https://www.latpeed.com/products/BzIF7" target="_blank" rel="noopener">N잡 부업 정산·마진 엑셀</a> — 부수입 정산 관리용 스프레드시트</li>
+        <li><a href="https://www.latpeed.com/products/7Svqd" target="_blank" rel="noopener">AI 프롬프트 100선</a> — 블로그·유튜브·업무용 프롬프트 모음</li>
+        <li class="soon">👶 2027 출산·육아 지원금 준비 키트 (PDF·Excel) — <b>출시 예정</b> · 판매 링크는 준비 중입니다</li>
+      </ul>
+    </section>
+
+    <!-- ADSENSE SLOT
+    <aside class="ad-slot" aria-label="광고">
+      애드센스 승인 후 이 자리에 배너 광고 코드를 넣습니다.
+    </aside>
+    -->
+
+    <section class="card">
+      <h2 class="sec-title">📚 자료 기준</h2>
+      <p class="fine">기준일 2026-12-26 · 보건복지부 보도참고자료(2026-12-03, 2026-08-28), 기획재정부 2027 경제정책방향(2026-12-22), 금융위원회 2027 예산 카드뉴스(2026-12-09), 성평등가족부 보도설명자료(2026-11-11), 인구전략위원회 2027 인구정책 22선(2026-12-22), 국가법령정보센터(아동수당법 법률 제21489호·제22101호). 자세한 출처 링크는 저장소의 POLICY_SOURCES.md에 정리했습니다.</p>
+    </section>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-brand">👶 2027 출산·육아 지원금 계산기</p>
+    <p>이 앱은 <b>정부 기관이 아니며</b> 지원금 신청을 대신하지 않습니다. 2026-12-26 기준 공개 자료로 계산한 참고값이며, 소득·재산·지자체 조례·법안 통과 결과에 따라 실제 금액과 자격이 달라질 수 있습니다. 결과를 과장하거나 지급을 보장하는 표현은 쓰지 않았습니다.</p>
+    <p class="foot-meta">기준일 <span id="source-date">2026-12-26</span> · 모든 계산은 이 브라우저에서만 실행 · 기록은 localStorage(<code>baby_benefit_2027_v1</code>)에만 저장</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

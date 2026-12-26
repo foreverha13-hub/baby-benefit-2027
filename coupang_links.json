@@ -1,0 +1,87 @@
+{
+  "partner": {
+    "partner_id": "AF6274004",
+    "account": "foreverha13@gmail.com",
+    "site": "partners.coupang.com",
+    "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  },
+  "verified_at": "2026-12-26 19:15 KST",
+  "method": "partners.coupang.com → 링크 생성 → 간편 링크 만들기(link-to-any-page)에 쿠팡 URL을 넣어 단축 링크 생성",
+  "verification": "각 link.coupang.com/a/… 링크를 HTTP 200으로 열어 'Deeplink Redirect' 페이지의 이동 대상에 lptag=AF6274004 가 포함됨을 확인 (2026-12-26 19:15 KST)",
+  "items": [
+    {
+      "slot": "① 아기 물티슈",
+      "type": "product",
+      "title": "코멧 워터 99.7% 아기물티슈 저자극 마일드 엠보싱 캡형, 10팩, 100매, 50g",
+      "price_won": 10180,
+      "price_note": "2026-12-26 로우차트 관측가(로켓배송). 쿠팡 실제 가격은 변동될 수 있음",
+      "short_url": "https://link.coupang.com/a/jNjIpRKLWC",
+      "source_url": "https://www.coupang.com/vp/products/8798791182?itemId=25618004230",
+      "deeplink": "coupang://mlsdp?productId=8798791182&itemId=25618004230&lptag=AF6274004&pageType=MLSDP",
+      "lptag_verified": true
+    },
+    {
+      "slot": "② 기저귀",
+      "type": "search",
+      "title": "기저귀 인기 상품 모아보기 (쿠팡 검색 결과)",
+      "search_query": "기저귀",
+      "price_won": null,
+      "price_note": "검색 결과 페이지로 연결 — 가격은 쿠팡에서 확인",
+      "short_url": "https://link.coupang.com/a/jNk3AB7Grk",
+      "source_url": "https://www.coupang.com/np/search?q=%EA%B8%B0%EC%A0%80%EA%B7%80&channel=user",
+      "deeplink": "coupang://search?q=기저귀&lptag=AF6274004&pageType=SEARCH",
+      "lptag_verified": true
+    },
+    {
+      "slot": "③ 젖병·소독",
+      "type": "search",
+      "title": "젖병 소독기 인기 상품 모아보기 (쿠팡 검색 결과)",
+      "search_query": "젖병 소독기",
+      "price_won": null,
+      "price_note": "검색 결과 페이지로 연결 — 가격은 쿠팡에서 확인",
+      "short_url": "https://link.coupang.com/a/jNk6S28NGK",
+      "source_url": "https://www.coupang.com/np/search?q=%EC%A0%96%EB%B3%91%20%EC%86%8C%EB%8F%85%EA%B8%B0&channel=user",
+      "deeplink": "coupang://search?q=젖병 소독기&lptag=AF6274004&pageType=SEARCH",
+      "lptag_verified": true
+    },
+    {
+      "slot": "④ 체온계",
+      "type": "search",
+      "title": "아기 체온계 인기 상품 모아보기 (쿠팡 검색 결과)",
+      "search_query": "아기 체온계",
+      "price_won": null,
+      "price_note": "검색 결과 페이지로 연결 — 가격은 쿠팡에서 확인",
+      "short_url": "https://link.coupang.com/a/jNk9L0ePRY",
+      "source_url": "https://www.coupang.com/np/search?q=%EC%95%84%EA%B8%B0%20%EC%B2%B4%EC%98%A8%EA%B3%84&channel=user",
+      "deeplink": "coupang://search?q=아기 체온계&lptag=AF6274004&pageType=SEARCH",
+      "lptag_verified": true
+    },
+    {
+      "slot": "➕ 아기띠·힙시트 (추가 링크)",
+      "type": "search",
+      "title": "아기띠 인기 상품 모아보기 (쿠팡 검색 결과)",
+      "search_query": "아기띠",
+      "price_won": null,
+      "price_note": "검색 결과 페이지로 연결 — 가격은 쿠팡에서 확인",
+      "short_url": "https://link.coupang.com/a/jNlbQF3OFM",
+      "source_url": "https://www.coupang.com/np/search?q=%EC%95%84%EA%B8%B0%EB%9D%A0&channel=user",
+      "deeplink": "coupang://search?q=아기띠&lptag=AF6274004&pageType=SEARCH",
+      "lptag_verified": true
+    }
+  ],
+  "restricted_products_attempted": [
+    {"name": "하기스 맥스드라이 팬티형 기저귀 특대형 5단계 136매", "productId": "8065577198", "itemId": "28889597015", "result": "해당 상품은 법적으로 또는 판매자의 요청에 따라 파트너스 링크 생성이 제한된 상품입니다."},
+    {"name": "유팡 젖병 살균 소독기 UP701-Y", "productId": "22445990", "itemId": "87143279", "result": "링크 생성 제한"},
+    {"name": "팸퍼스 2026 엔젤 에어차차 썸머 팬티형 기저귀 4단계 180매", "productId": "9470765876", "itemId": "27955574812", "result": "링크 생성 제한"},
+    {"name": "에르고베이비 옴니 360 쿨에어 아기띠", "productId": "67935166", "itemId": "226923465", "result": "링크 생성 제한"},
+    {"name": "BRAUN 귀 적외선 체온계 IRT6520", "productId": "112445344", "itemId": "338095059", "result": "링크 생성 제한"},
+    {"name": "휴비딕 써모파인더 E3 귀체온계 HET-3100", "productId": "7487791162", "itemId": "26534985235", "result": "링크 생성 제한"},
+    {"name": "마미포코 2026 슈퍼컴포트 팬티형 기저귀 특대형 남아용 5단계 144매", "productId": "8367083030", "itemId": "29334928916", "result": "링크 생성 제한"}
+  ],
+  "notes": [
+    "2026-12-26 기준 partners.coupang.com 의 '상품 링크' 상품 검색이 0건을 반환해(기저귀·아기 물티슈 등) 간편 링크 만들기로 우회했다.",
+    "코멧(쿠팡 PB) 아기물티슈와 소형 판매자 상품(PITTO 탑로더 등)은 정상 변환됐지만, 브랜드 기저귀·소독기·아기띠·체온계는 판매자 요청으로 개별 상품 링크가 제한돼 카테고리 검색 결과 URL을 변환했다.",
+    "검색 결과 링크도 lptag=AF6274004 가 포함된 정식 파트너스 링크이며, 링크 경유 후 24시간 내 구매까지 수수료가 인정된다.",
+    "테스트 중 생성된 중복 링크(탑로더 https://link.coupang.com/a/jNjGJbPjCS)는 웹앱에 사용하지 않았다."
+  ]
+}
