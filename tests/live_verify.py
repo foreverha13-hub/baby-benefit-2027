@@ -58,12 +58,27 @@ def txt(page, sel):
     return page.inner_text(sel).strip()
 
 
+def scroll_to(page, sel, extra=10):
+    page.evaluate(
+        "(a) => { const el = document.querySelector(a[0]); if (!el) return;"
+        "const head = document.querySelector('.site-head'); const off = (head ? head.getBoundingClientRect().height : 0) + a[1];"
+        "const y = el.getBoundingClientRect().top + window.pageYOffset - off;"
+        "window.scrollTo({top: Math.max(0, y), left: 0, behavior: 'instant'}); }" , [sel, extra])
+    page.wait_for_timeout(200)
+
+
+def hide_toast(page):
+    page.evaluate("() => { const t = document.getElementById('toast'); if (t) { t.style.transition = 'none'; t.classList.remove('show'); } }")
+    page.wait_for_timeout(200)
+
+
 def main():
     # 1) 정적 파일 HTTP 200
     for path in ["", "index.html", "styles.css", "app.js", ".nojekyll"]:
         try:
             st, final, body = http(LIVE + path)
-            check("HTTP 200 %s%s" % (LIVE, path), st == 200 and len(body) > 0, "%s %s" % (st, final))
+            ok = st == 200 and (len(body) > 0 or path == ".nojekyll")
+            check("HTTP 200 %s%s" % (LIVE, path), ok, "%s %s" % (st, final))
         except Exception as e:  # noqa
             check("HTTP 200 %s%s" % (LIVE, path), False, e)
 
@@ -141,8 +156,8 @@ def main():
         check("라이브 모바일: '출시 예정' 키트 슬롯", "출시 예정" in txt(page, "#panel-guide"), "")
 
         page.click("#tabbtn-calc"); page.wait_for_timeout(200)
-        page.evaluate("() => window.scrollTo({top: document.getElementById('res-year-total').getBoundingClientRect().top + window.pageYOffset - 120, behavior: 'instant'})")
-        page.wait_for_timeout(200)
+        scroll_to(page, "#res-year-total")
+        hide_toast(page)
         page.screenshot(path=os.path.join(BASE, "live_mobile.png"))
 
         sw = page.evaluate("() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)")
@@ -166,8 +181,7 @@ def main():
         dp.wait_for_timeout(400)
         check("라이브 데스크톱: 기본 결과 1,420만 원", txt(dp, "#res-year-total") == "1,420만 원", txt(dp, "#res-year-total"))
         check("라이브 데스크톱: 비교 카드 표시", dp.is_visible("#res-compare"), "")
-        dp.evaluate("() => window.scrollTo({top: document.getElementById('res-year-total').getBoundingClientRect().top + window.pageYOffset - 140, behavior: 'instant'})")
-        dp.wait_for_timeout(200)
+        scroll_to(dp, "#res-year-total", extra=20)
         dp.screenshot(path=os.path.join(BASE, "live_desktop.png"))
         sw = dp.evaluate("() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)")
         iw = dp.evaluate("() => window.innerWidth")

@@ -103,6 +103,7 @@ LD_LIBRARY_PATH=... PYTHONPATH=/workspace/.pylib python3 tests/live_verify.py
 ```
 
 - `verify_calc.py`: Python으로 규칙을 따로 구현해 `window.BabyCalc.compute()` 결과와 원(1원) 단위 대조 + 보건복지부·인구전략위원회 공개 예시 11개 대조 + 달력 합계 = 연간 합계 확인.
+- **결과(2026-12-26)**: `verify_calc.py` **57/57** · `e2e_verify.py` **120/120** · `live_verify.py` **38/38**.
 - `e2e_verify.py`: 모바일(390×844)·데스크톱(1280×800) 4탭 전환, 조건 변경 즉시 재계산, 체크리스트 저장·새로고침 유지·초기화, 공유 복사, 쿠팡 링크 형식·`lptag=AF6274004`, 대가성 문구, 크로스링크·허용 목록 밖 URL 0건, 과장·보장 문구 0건, 콘솔/페이지 오류 0, 외부 CDN 요청 0, 가로 넘침 없음.
 
 ---
@@ -134,18 +135,14 @@ LD_LIBRARY_PATH=... PYTHONPATH=/workspace/.pylib python3 tests/live_verify.py
 
 ---
 
-## 6. 배포
+## 6. 배포 (2026-12-26 완료)
 
-```
-cd work/baby-benefit-2027-webapp
-git init -b main && git add -A && git commit -m "feat: 2027 출산·육아 지원금 계산기 웹앱"
-git remote add origin https://github.com/foreverha13-hub/baby-benefit-2027.git
-git push -u origin main
-gh api -X POST repos/foreverha13-hub/baby-benefit-2027/pages -f 'source[branch]=main' -f 'source[path]=/'
-```
+- 저장소: `https://github.com/foreverha13-hub/baby-benefit-2027` (Public) · 사용자가 생성 → Pickle GitHub 앱 설치(settings/installations/196019681)에 저장소 추가(총 5개: 기존 4개 + baby-benefit-2027) → `git push -u origin main`
+- Pages: `gh api -X POST …/pages` 는 `403 Resource not accessible by integration`(Pickle 앱 토큰에 Pages 권한 없음) → 브라우저로 저장소 `Settings → Pages → Branch: main / (root) → Save` 로 켰음
+- 배포 run: **`51934132322`** (`pages build and deployment`, completed / success, 커밋 `0a5db2b`)
+- 라이브: **https://foreverha13-hub.github.io/baby-benefit-2027/** HTTP 200 · `tests/live_verify.py` **38/38** 통과 · `live_mobile.png` · `live_desktop.png`
 
-- 저장소는 사용자가 `https://github.com/new`에서 직접 생성. Pickle GitHub 앱 토큰에 저장소 접근이 없으면(403) GitHub 앱 설정(`https://github.com/settings/installations/196019681`)에 저장소를 추가한다.
-- GitHub Pages `main` / `/ (root)` · 상대경로만 사용 · `.nojekyll` 포함.
+향후 수정 뒤에는 `git push` 만 하면 Pages 가 자동 재배포된다.
 
 ---
 
