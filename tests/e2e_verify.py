@@ -50,6 +50,7 @@ APPS = [
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
 ]
 LATPEED = ["https://www.latpeed.com/products/BzIF7", "https://www.latpeed.com/products/7Svqd", "https://www.latpeed.com/products/Ig5kh"]
+KMONG = ["https://kmong.com/gig/996435"]
 OFFICIAL = [
     "https://www.bokjiro.go.kr/",
     "https://www.gov.kr/",
@@ -58,7 +59,7 @@ OFFICIAL = [
     "https://www.betterfuture.go.kr/",
     "https://www.law.go.kr/",
 ]
-ALLOWED = set(COUPANG) | set(APPS) | set(LATPEED) | set(OFFICIAL)
+ALLOWED = set(COUPANG) | set(APPS) | set(LATPEED) | set(KMONG) | set(OFFICIAL)
 
 FORBIDDEN_CLAIMS = ["무조건", "100% 확정", "100% 지급", "반드시 지급", "보장합니다", "확정 보장", "확실히 받", "무조건 받"]
 
@@ -352,6 +353,13 @@ def main():
         for u in LATPEED:
             check("모바일: 래피드 링크 %s" % u, u in ext_links, "")
         check("모바일: 7호 키트 판매 카드 표시(19,000원·Ig5kh)", "2027 출산 지원금 실전 가이드 엑셀 키트" in guide_text and "19,000원" in guide_text and "https://www.latpeed.com/products/Ig5kh" in all_links, "")
+        for u in KMONG:
+            check("모바일: 크몽 링크 %s" % u, u in ext_links, "")
+        kit_km = page.locator("#panel-guide a.kit-alt[href='https://kmong.com/gig/996435']")
+        check("모바일: 7호 키트 크몽 병행 버튼(#996435 · 19,000원 · 새 창)",
+              kit_km.count() == 1 and kit_km.get_attribute("target") == "_blank"
+              and "크몽" in kit_km.inner_text() and "19,000원" in kit_km.inner_text(),
+              kit_km.inner_text() if kit_km.count() else "")
         for u in COUPANG:
             check("모바일: 쿠팡 링크 %s 포함" % u, u in ext_links, "")
         bad = [h for h in ext_links if h not in ALLOWED and not h.startswith("#")]
